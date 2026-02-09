@@ -23,21 +23,24 @@ final class CarouselController extends AbstractController
                 'title' => $galaxy->getTitle(),
                 'description' => $galaxy->getDescription(),
             ];
-            
+
             $modele = $modelesRepository->find($galaxy->getModele());
             $modelesFiles = $modelesFilesRepository->findBy([
                 'modeles_id' => $modele->getId()
             ]);
             $files = [];
+            $counter = 0;
 
             foreach($modelesFiles as $modelesFile) {
+                if($counter >= 4) break;
                 $file = $directusFilesRepository->find($modelesFile->getDirectusFilesId());
                 $files[] = $file;
+                $counter++;
             }
             $carouselItem['files'] = $files;
             $carousel[] = $carouselItem;
         }
-        
+
         return $this->render('carousel/index.html.twig', [
             'carousel' => $carousel
         ]);
