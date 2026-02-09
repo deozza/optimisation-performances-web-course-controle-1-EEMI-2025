@@ -46,3 +46,5 @@ final class CarouselController extends AbstractController
         ]);
     }
 }
+
+
